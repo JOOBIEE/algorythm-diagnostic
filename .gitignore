@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+.wrangler/
+
+# Secrets: never commit these
+.env
+.env.*
+.dev.vars
+
+# Test output (generated, can be large)
+evals/output/
+
+# Windows and editor noise
+Thumbs.db
+.DS_Store
