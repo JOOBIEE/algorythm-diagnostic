@@ -1,3 +1,5 @@
+import ApiStatus from './components/ApiStatus'
+
 const roles = [
   {
     name: 'Display',
@@ -89,6 +91,7 @@ function App() {
               </div>
             ))}
           </dl>
+          <ApiStatus />
         </div>
       </main>
     </>
