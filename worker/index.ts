@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-const app = new Hono()
+const app = new Hono<{ Bindings: Env }>()
 
 app.get('/api/health', (c) =>
   c.json({
@@ -9,6 +9,14 @@ app.get('/api/health', (c) =>
     time: new Date().toISOString(),
   }),
 )
+
+// Temporary route: proves the database connection. Remove once real tables exist.
+app.get('/api/db-check', async (c) => {
+  const { results } = await c.env.DB.prepare(
+    'SELECT id, note, created_at FROM setup_check ORDER BY id DESC LIMIT 5',
+  ).all()
+  return c.json({ ok: true, rows: results })
+})
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404))
 
