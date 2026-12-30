@@ -1,7 +1,7 @@
 ---
-import '@fontsource/aldrich'
-import '@fontsource-variable/inter'
+import '@fontsource-variable/familjen-grotesk/wght.css'
 import '@fontsource/ibm-plex-mono'
+import '@fontsource/aldrich/latin-400.css'
 import '../styles/global.css'
 
 interface Props {
@@ -34,7 +34,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
   </head>
-  <body class="bg-ink text-ivory">
+  <body class="bg-ink text-ivory antialiased">
     <slot />
   </body>
 </html>

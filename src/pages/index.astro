@@ -1,16 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import TechnicalLabel from '../components/TechnicalLabel.astro'
+import Button from '../components/Button.astro'
 ---
 
 <BaseLayout>
-  <main class="flex min-h-screen items-center justify-center p-8">
-    <div class="max-w-xl">
-      <p class="type-label text-gold">Algorythm Labs</p>
-      <h1 class="type-h1 mt-4">Astro is running.</h1>
-      <p class="type-body mt-4 text-muted">
-        If this page is dark with a gold label and an Aldrich heading, Astro, Tailwind and the
-        fonts are working.
-      </p>
-    </div>
+  <SiteHeader />
+  <main>
+    <section class="bg-ink text-ivory">
+      <div class="mx-auto max-w-6xl px-6 pb-28 pt-20 md:pb-36 md:pt-32">
+        <TechnicalLabel class="text-gold">Technology · Strategy · Engineering</TechnicalLabel>
+        <h1 class="type-display mt-8 max-w-4xl">
+          <span class="block">Understand the problem.</span>
+          <span class="block">Engineer what works.</span>
+        </h1>
+        <p class="type-lead mt-8 max-w-2xl text-ivory/75">
+          We help businesses build better digital experiences, strengthen their operations and
+          solve practical challenges through software, design and intelligent systems.
+        </p>
+        <div class="mt-12 flex flex-wrap gap-4">
+          <Button href="#contact">Start a Project</Button>
+          <Button href="#work" variant="secondary">Explore Our Work</Button>
+        </div>
+      </div>
+    </section>
   </main>
 </BaseLayout>

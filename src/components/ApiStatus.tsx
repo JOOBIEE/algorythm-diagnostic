@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 
 type Status = 'checking' | 'ok' | 'failed'
 
@@ -19,8 +19,8 @@ export default function ApiStatus() {
 
   return (
     <div className="mt-12 flex items-center gap-3 border border-ink/15 px-4 py-3">
-      <span className={`h-2.5 w-2.5 rounded-full ${status === 'ok' ? 'bg-ink' : 'bg-muted'}`} />
-      <p className="type-label text-graphite">{labels[status]}</p>
+      <span className={`h-2.5 w-2.5 rounded-full ${status === 'ok' ? 'bg-ink' : 'bg-ink/40'}`} />
+      <p className="type-label text-ink/70">{labels[status]}</p>
     </div>
   )
 }

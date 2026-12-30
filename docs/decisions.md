@@ -42,3 +42,17 @@ Last updated: 23 December 2026
 - Where the domain is registered and managed (affects Cloudflare setup in Phase 2).
 - Logo and brand files.
 - Privacy notice review by a lawyer before launch.
+
+
+
+## Design direction (30 December 2026)
+- Typefaces: Familjen Grotesk (headings and body, weights 400 to 700) and IBM Plex Mono (labels, coordinates). Inter is dropped.
+- Aldrich is kept for the "Algorythm Labs" wordmark only: single weight, never bold, never in headings or running text.
+- Colours: only near-black, warm ivory and antique gold. Other tones come from ink or ivory at reduced opacity. Gold is not used for text on ivory.
+- Business site first, diagnostic second. The diagnostic is called "Business Systems Check" on the site.
+- The Systems Check is a floating launcher at the bottom right that opens a panel. Its page section describes it and has a button that opens the same panel.
+- No animation library to start: CSS, SVG and one IntersectionObserver script. Content is visible without JavaScript, and reduced motion is respected.
+- Astro for pages and articles; React only for the Systems Check panel.
+- Work, case studies and the proof strip wait for real projects, screenshots, logos and permissions.
+- Careers page skipped unless hiring.
+- Logo: PNG for now. Ask the designer for the SVG source, otherwise trace the PNG.

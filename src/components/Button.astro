@@ -1,0 +1,38 @@
+---
+interface Props {
+  href?: string
+  variant?: 'primary' | 'secondary'
+  tone?: 'dark' | 'light'
+  class?: string
+}
+
+const { href, variant = 'primary', tone = 'dark', class: className = '' } = Astro.props
+
+const base =
+  'inline-flex items-center justify-center px-7 py-4 text-base font-semibold tracking-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4'
+
+const styles = {
+  dark: {
+    primary: 'bg-gold text-ink hover:bg-ivory focus-visible:outline-gold',
+    secondary: 'border border-ivory/40 text-ivory hover:border-ivory focus-visible:outline-gold',
+  },
+  light: {
+    primary: 'bg-ink text-ivory hover:bg-gold hover:text-ink focus-visible:outline-ink',
+    secondary: 'border border-ink/40 text-ink hover:border-ink focus-visible:outline-ink',
+  },
+}
+
+const classes = `${base} ${styles[tone][variant]} ${className}`
+---
+
+{
+  href ? (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={classes}>
+      <slot />
+    </button>
+  )
+}

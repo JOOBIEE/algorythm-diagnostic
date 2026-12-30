@@ -1,64 +1,89 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette */
+  /* Remove Tailwind's default colour palette so only brand colours exist */
+  --color-*: initial;
+
   --color-ink: #0B0B0C;
-  --color-night: #050505;
   --color-ivory: #F5EFE0;
   --color-gold: #C9A227;
-  --color-muted: #929292;
-  --color-graphite: #5F5F5F;
 
-  /* Font families */
-  --font-display: "Aldrich", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Familjen Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-brand: "Aldrich", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Type roles. Aldrich has one weight, so hierarchy comes from size, spacing, case and colour. */
+:root {
+  /* Motion tokens used by every animation later */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 200ms;
+  --dur-standard: 400ms;
+  --dur-sequence: 800ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Type roles. Hierarchy comes from size, weight, spacing and case. */
 
 @utility type-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  line-height: 1.05;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 @utility type-h1 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 @utility type-h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 @utility type-h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.25rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.375rem;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 @utility type-lead {
   font-family: var(--font-sans);
+  font-weight: 400;
   font-size: 1.25rem;
   line-height: 1.6;
 }
 
 @utility type-body {
   font-family: var(--font-sans);
+  font-weight: 400;
   font-size: 1rem;
   line-height: 1.65;
 }
 
 @utility type-small {
   font-family: var(--font-sans);
+  font-weight: 400;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -69,4 +94,19 @@
   line-height: 1.4;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+@utility type-coord {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Brand wordmark only. Aldrich has one weight: never use bold on it. */
+@utility type-wordmark {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  letter-spacing: 0.04em;
 }

@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
-    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/familjen-grotesk": "^6.0.2",
     "@fontsource/aldrich": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.2",
     "@tailwindcss/vite": "^4.3.5",

@@ -1,0 +1,37 @@
+---
+const links = [
+  { href: '#services', label: 'Services' },
+  { href: '#systems-check', label: 'Systems Check' },
+  { href: '#insights', label: 'Insights' },
+  { href: '#contact', label: 'Contact' },
+]
+---
+
+<header class="border-b border-ivory/10 bg-ink text-ivory">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
+    <a href="/" class="flex items-center gap-3" aria-label="Algorythm Labs home">
+      <img src="/logo-mark-for-dark.png" alt="" width="366" height="332" class="h-9 w-auto" />
+      <span class="type-wordmark text-xl">Algorythm Labs</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-8 lg:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="type-label text-ivory/70 transition-colors hover:text-ivory"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href="#contact"
+      class="type-label hidden border border-gold px-4 py-3 text-gold transition-colors hover:bg-gold hover:text-ink sm:inline-block"
+    >
+      Start a Project
+    </a>
+  </div>
+</header>
