@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import TechnicalLabel from '../components/TechnicalLabel.astro'
+import Button from '../components/Button.astro'
+---
+
+<BaseLayout title="Page not found | Algorythm Labs" noindex>
+  <SiteHeader />
+  <main class="mx-auto max-w-6xl px-6 py-28">
+    <TechnicalLabel class="text-gold">Error 404</TechnicalLabel>
+    <h1 class="type-h1 mt-6">This page isn't part of the system.</h1>
+    <p class="type-lead mt-6 max-w-xl text-ivory/75">
+      The address may be wrong, or the page may have moved.
+    </p>
+    <div class="mt-10">
+      <Button href="/">Back to home</Button>
+    </div>
+  </main>
+</BaseLayout>

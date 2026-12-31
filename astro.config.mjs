@@ -8,5 +8,11 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      // During development, pass /api requests to the Worker running on port 8787
+      proxy: {
+        '/api': 'http://localhost:8787',
+      },
+    },
   },
 })
