@@ -152,3 +152,29 @@
     transform: none;
   }
 }
+
+
+/* Headline mask reveal: each line rises out of a clipped box */
+.mask-line {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.motion-failed) .mask-line {
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .js:not(.motion-failed) .mask-line > span {
+    display: block;
+    transform: translateY(105%);
+    animation: mask-up var(--dur-sequence) var(--ease-out) var(--mask-delay, 0ms) forwards;
+  }
+}
+
+@keyframes mask-up {
+  to {
+    transform: none;
+  }
+}

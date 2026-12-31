@@ -1,0 +1,164 @@
+---
+import { SYMBOL_CONTOURS, SYMBOL_PATH, SYMBOL_VIEWBOX } from '../data/brand-symbol'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+
+// Draw order and timing, in milliseconds: outline first, then the channel, then the node rings
+const lines = SYMBOL_CONTOURS.map((c, i) => ({
+  d: c.d,
+  delay: c.role === 'outline' ? 150 : c.role === 'channel' ? 700 : 450 + i * 90,
+  duration: c.role === 'outline' ? 1800 : c.role === 'channel' ? 1200 : 900,
+}))
+
+// Gold glow markers. Each node flashes once while forming, then pulses now and then
+const pulseOrder = [0, 3, 5, 1, 6, 2, 4]
+const nodes = SYMBOL_CONTOURS.filter((c) => c.role === 'node').map((c, i) => ({
+  cx: c.cx,
+  cy: c.cy,
+  r: c.r + 7,
+  intro: 900 + i * 110,
+  loop: 4500 + pulseOrder[i % pulseOrder.length] * 6000,
+}))
+---
+
+<div class:list={['hs-tilt', className]} data-hero-symbol>
+  <svg viewBox={SYMBOL_VIEWBOX} class="hs w-full text-ivory" role="img" aria-label="Algorythm Labs symbol">
+    <path class="hs-fill" fill="currentColor" fill-rule="evenodd" d={SYMBOL_PATH}></path>
+    <g aria-hidden="true">
+      {
+        lines.map((l) => (
+          <path
+            class="hs-line"
+            pathLength="1"
+            d={l.d}
+            style={`--hs-delay: ${l.delay}ms; --hs-dur: ${l.duration}ms`}
+          />
+        ))
+      }
+      {
+        nodes.map((n) => (
+          <circle
+            class="hs-halo"
+            cx={n.cx}
+            cy={n.cy}
+            r={n.r}
+            style={`--hs-intro: ${n.intro}ms; --hs-loop: ${n.loop}ms`}
+          />
+        ))
+      }
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hs-tilt {
+    transform: perspective(900px) rotateX(calc(var(--tilt-y, 0) * -3deg))
+      rotateY(calc(var(--tilt-x, 0) * 3deg));
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .hs {
+    display: block;
+    overflow: visible;
+  }
+
+  /* Final state: the solid symbol, no hairlines, no glow. This is what reduced-motion and
+     no-JavaScript visitors see. */
+  .hs-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-opacity: 0;
+  }
+
+  .hs-halo {
+    fill: none;
+    stroke: var(--color-gold, #c9a227);
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js:not(.motion-failed)) .hs-fill {
+      opacity: 0;
+      animation: hs-fill-in 700ms ease 1900ms forwards;
+    }
+
+    :global(.js:not(.motion-failed)) .hs-line {
+      stroke-opacity: 1;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation:
+        hs-draw var(--hs-dur, 1000ms) var(--ease-out) var(--hs-delay, 0ms) forwards,
+        hs-line-out 500ms ease 2300ms forwards;
+    }
+
+    :global(.js:not(.motion-failed)) .hs-halo {
+      animation:
+        hs-intro 900ms var(--ease-out) var(--hs-intro, 1000ms) both,
+        hs-loop 42s ease-out var(--hs-loop, 5000ms) infinite;
+    }
+  }
+
+  @keyframes hs-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes hs-line-out {
+    to {
+      stroke-opacity: 0;
+    }
+  }
+
+  @keyframes hs-fill-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes hs-intro {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    40% {
+      opacity: 0.9;
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.35);
+    }
+  }
+
+  /* One short pulse inside a long idle period. Seven nodes are offset so only one pulses at a time */
+  @keyframes hs-loop {
+    0% {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    1.2% {
+      opacity: 0.9;
+    }
+    5% {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/hero-symbol.ts'
+</script>

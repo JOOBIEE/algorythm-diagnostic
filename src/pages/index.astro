@@ -5,35 +5,57 @@ import TechnicalLabel from '../components/TechnicalLabel.astro'
 import Button from '../components/Button.astro'
 import SystemGrid from '../components/SystemGrid.astro'
 import Reveal from '../components/Reveal.astro'
+import AnimatedBrandSymbol from '../components/AnimatedBrandSymbol.astro'
 ---
 
 <BaseLayout>
   <SiteHeader />
   <main>
-    <section class="relative overflow-hidden bg-ink text-ivory">
+    <section class="relative overflow-hidden bg-ink text-ivory" data-hero>
       <SystemGrid label="SYSTEM_001" coord="AL_STUDIO // 2026" />
-      <div class="relative mx-auto max-w-6xl px-6 pb-28 pt-24 md:pb-36 md:pt-36">
-        <Reveal>
+      <div class="relative mx-auto max-w-6xl px-6 pb-24 pt-24 md:pb-32 md:pt-32">
+        <Reveal delay={500}>
           <TechnicalLabel class="text-gold">Technology · Strategy · Engineering</TechnicalLabel>
         </Reveal>
-        <Reveal delay={100}>
-          <h1 class="type-display mt-8 max-w-4xl">
-            <span class="block">Understand the problem.</span>
-            <span class="block">Engineer what works.</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={200}>
-          <p class="type-lead mt-8 max-w-2xl text-ivory/75">
-            We help businesses build better digital experiences, strengthen their operations and
-            solve practical challenges through software, design and intelligent systems.
-          </p>
-        </Reveal>
-        <Reveal delay={300}>
-          <div class="mt-12 flex flex-wrap gap-4">
-            <Button href="#contact">Start a Project</Button>
-            <Button href="#work" variant="secondary">Explore Our Work</Button>
+
+        <h1 class="type-display mt-8">
+          <span class="mask-line" style="--mask-delay: 700ms"><span>Understand the problem.</span></span>
+          <span class="mask-line" style="--mask-delay: 850ms"><span>Engineer what works.</span></span>
+        </h1>
+
+        <div class="mt-10 grid items-start gap-12 lg:mt-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6">
+            <Reveal delay={1300}>
+              <p class="type-lead max-w-xl text-ivory/75">
+                We help businesses build better digital experiences, strengthen their operations
+                and solve practical challenges through software, design and intelligent systems.
+              </p>
+            </Reveal>
+            <Reveal delay={1500}>
+              <div class="mt-10 flex flex-wrap gap-4">
+                <Button href="#contact">Start a Project</Button>
+                <Button href="#work" variant="secondary">Explore Our Work</Button>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
+
+          <div class="lg:col-span-5 lg:col-start-8">
+            <figure class="relative border border-ivory/15 p-6 md:p-10">
+              <span aria-hidden="true" class="absolute -left-px -top-px size-4 border-l-2 border-t-2 border-gold"></span>
+              <span aria-hidden="true" class="absolute -right-px -top-px size-4 border-r-2 border-t-2 border-gold"></span>
+              <span aria-hidden="true" class="absolute -bottom-px -left-px size-4 border-b-2 border-l-2 border-gold"></span>
+              <span aria-hidden="true" class="absolute -bottom-px -right-px size-4 border-b-2 border-r-2 border-gold"></span>
+              <AnimatedBrandSymbol />
+              <figcaption
+                aria-hidden="true"
+                class="type-coord mt-8 flex justify-between gap-4 text-ivory/50"
+              >
+                <span>FIG. 01</span>
+                <span>Structure / Analysis / Output</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   </main>
