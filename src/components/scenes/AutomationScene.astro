@@ -1,0 +1,199 @@
+---
+const nodes = [
+  { x: 60, y: 150, label: 'Trigger', on: 300, out: false },
+  { x: 205, y: 150, label: 'Validate', on: 900, out: false },
+  { x: 350, y: 150, label: 'Route', on: 1650, out: false },
+  { x: 500, y: 90, label: 'Notify', on: 2450, out: true },
+  { x: 500, y: 210, label: 'Record', on: 2450, out: true },
+]
+
+const edges = [
+  { d: 'M60 150 H205', delay: 300, dur: 600 },
+  { d: 'M205 150 H350', delay: 1050, dur: 600 },
+  { d: 'M350 150 L500 90', delay: 1800, dur: 650 },
+  { d: 'M350 150 L500 210', delay: 1800, dur: 650 },
+]
+---
+
+<div class="scene" data-scene>
+  <svg
+    viewBox="0 0 560 300"
+    class="block w-full text-ivory"
+    role="img"
+    aria-label="Workflow diagram: a signal travels from a trigger through validation and routing to two outputs, activating each step in turn."
+  >
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      {
+        edges.map((e) => (
+          <path d={e.d} stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 7"></path>
+        ))
+      }
+      {
+        edges.map((e) => (
+          <path
+            class="wf-edge"
+            pathLength="1"
+            d={e.d}
+            stroke-width="2"
+            style={`--d: ${e.delay}ms; --dur: ${e.dur}ms`}></path>
+        ))
+      }
+    </g>
+
+    {
+      nodes.map((n) => (
+        <g transform={`translate(${n.x} ${n.y})`}>
+          {n.out && <circle class="wf-ring" r="24" style={`--d: ${n.on}ms`}></circle>}
+          <circle class="wf-node" r="13" style={`--d: ${n.on}ms`}></circle>
+          <text
+            class="type-coord max-sm:hidden"
+            y="44"
+            text-anchor="middle"
+            fill="currentColor"
+            fill-opacity="0.6"
+          >
+            {n.label}
+          </text>
+        </g>
+      ))
+    }
+
+    <circle class="wf-dot wf-dot-a" cx="60" cy="150" r="5"></circle>
+    <circle class="wf-dot wf-dot-b" cx="350" cy="150" r="5"></circle>
+  </svg>
+</div>
+
+<style>
+  .wf-node {
+    fill: var(--color-ivory, #f5efe0);
+    stroke: currentColor;
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .wf-ring {
+    fill: none;
+    stroke: var(--color-gold, #c9a227);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .wf-dot {
+    fill: var(--color-gold, #c9a227);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Before the scene is visible: nothing is lit */
+    :global(.js:not(.motion-failed)) .scene:not(.is-visible) .wf-edge {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    :global(.js:not(.motion-failed)) .scene:not(.is-visible) .wf-node {
+      fill: var(--color-ink, #0b0b0c);
+    }
+    :global(.js:not(.motion-failed)) .scene:not(.is-visible) .wf-ring {
+      opacity: 0;
+    }
+
+    /* Once visible: the signal travels and each step activates in turn */
+    :global(.js:not(.motion-failed)) .scene.is-visible .wf-edge {
+      stroke-dasharray: 1;
+      animation: wf-draw var(--dur, 600ms) var(--ease-out) var(--d, 0ms) both;
+    }
+    :global(.js:not(.motion-failed)) .scene.is-visible .wf-node {
+      animation: wf-on 700ms var(--ease-out) var(--d, 0ms) both;
+    }
+    :global(.js:not(.motion-failed)) .scene.is-visible .wf-ring {
+      animation: wf-ring 700ms var(--ease-out) var(--d, 0ms) both;
+    }
+    :global(.js:not(.motion-failed)) .scene.is-visible .wf-dot-a {
+      animation: wf-dot-a 2150ms var(--ease-out) 300ms both;
+    }
+    :global(.js:not(.motion-failed)) .scene.is-visible .wf-dot-b {
+      animation: wf-dot-b 650ms var(--ease-out) 1800ms both;
+    }
+  }
+
+  @keyframes wf-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes wf-on {
+    from {
+      fill: var(--color-ink, #0b0b0c);
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.3);
+    }
+    to {
+      fill: var(--color-ivory, #f5efe0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes wf-ring {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes wf-dot-a {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+    3% {
+      opacity: 1;
+    }
+    28% {
+      transform: translate(145px, 0);
+    }
+    35% {
+      transform: translate(145px, 0);
+    }
+    63% {
+      transform: translate(290px, 0);
+    }
+    70% {
+      transform: translate(290px, 0);
+    }
+    99% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(440px, -60px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes wf-dot-b {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    99% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(150px, 60px);
+      opacity: 0;
+    }
+  }
+</style>

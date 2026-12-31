@@ -1,8 +1,8 @@
-// Shared scroll trigger for Reveal, DrawLine and SVG path drawing.
+// Shared scroll trigger for Reveal, DrawLine, SVG path drawing and animated scenes.
 // Adds the class "is-visible" once an element enters the viewport.
 
 const targets = document.querySelectorAll<HTMLElement | SVGElement>(
-  '[data-reveal], [data-draw], [data-line]',
+  '[data-reveal], [data-draw], [data-line], [data-scene]',
 )
 
 if ('IntersectionObserver' in window) {

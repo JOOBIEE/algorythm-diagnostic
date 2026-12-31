@@ -1,0 +1,92 @@
+---
+const swatches = [
+  { x: 330, fill: 'fill-ivory', stroke: 'none', d: 800 },
+  { x: 385, fill: 'fill-gold', stroke: 'none', d: 920 },
+  { x: 440, fill: 'fill-ink', stroke: 'currentColor', d: 1040 },
+]
+---
+
+<div class="scene" data-scene>
+  <svg
+    viewBox="0 0 560 360"
+    class="block w-full text-ivory"
+    role="img"
+    aria-label="Brand identity elements, a letter specimen, colour palette and applications, aligning into one visual system."
+  >
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path class="bs-guide" pathLength="1" d="M40 230 H520" stroke-opacity="0.45" style="--d: 0ms"></path>
+      <path class="bs-guide" pathLength="1" d="M40 50 V310" stroke-opacity="0.25" style="--d: 150ms"></path>
+      <path class="bs-guide" pathLength="1" d="M300 50 V310" stroke-opacity="0.25" style="--d: 300ms"></path>
+    </g>
+
+    <g fill="currentColor">
+      <text class="bs-part bs-letter" x="48" y="230" font-size="190" style="--ox: -26px; --oy: -46px; --r: -14deg; --d: 300ms">A</text>
+      <text class="bs-part bs-letter" x="182" y="230" font-size="190" style="--ox: 34px; --oy: -30px; --r: 12deg; --d: 450ms">a</text>
+    </g>
+
+    <text class="type-coord max-sm:hidden" x="330" y="60" fill="currentColor" fill-opacity="0.55">Palette</text>
+    {
+      swatches.map((s) => (
+        <rect
+          class={`bs-part ${s.fill}`}
+          x={s.x}
+          y="72"
+          width="45"
+          height="45"
+          stroke={s.stroke}
+          stroke-width="1.5"
+          style={`--ox: 50px; --oy: 0px; --d: ${s.d}ms`}
+        ></rect>
+      ))
+    }
+
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <g class="bs-part" style="--ox: 0px; --oy: 30px; --d: 1300ms">
+        <rect x="330" y="170" width="130" height="80" stroke-opacity="0.5"></rect>
+        <circle cx="352" cy="192" r="8" stroke="none" class="fill-gold"></circle>
+        <rect x="346" y="222" width="64" height="5" stroke-opacity="0.45"></rect>
+        <rect x="346" y="234" width="40" height="4" stroke-opacity="0.3"></rect>
+      </g>
+      <g class="bs-part" style="--ox: 0px; --oy: 30px; --d: 1450ms">
+        <rect x="480" y="170" width="44" height="44" stroke-opacity="0.5"></rect>
+        <circle cx="502" cy="192" r="8" stroke-opacity="0.8"></circle>
+      </g>
+      <g class="bs-part" style="--ox: 0px; --oy: 30px; --d: 1600ms">
+        <rect x="330" y="270" width="194" height="40" stroke-opacity="0.5"></rect>
+        <rect x="346" y="286" width="90" height="8" stroke-opacity="0.45"></rect>
+        <path d="M470 290 H508" stroke-opacity="0.6"></path>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .bs-letter {
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
+
+  .bs-part {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity 600ms ease var(--d, 0ms),
+      transform 900ms var(--ease-out) var(--d, 0ms);
+  }
+
+  .bs-guide {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 900ms var(--ease-out) var(--d, 0ms);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js:not(.motion-failed)) .scene:not(.is-visible) .bs-part {
+      opacity: 0;
+      transform: translate(var(--ox, 0px), var(--oy, 0px)) rotate(var(--r, 0deg));
+    }
+    :global(.js:not(.motion-failed)) .scene:not(.is-visible) .bs-guide {
+      stroke-dashoffset: 1;
+    }
+  }
+</style>
