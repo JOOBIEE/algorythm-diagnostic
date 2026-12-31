@@ -1,0 +1,162 @@
+---
+import SystemGrid from './SystemGrid.astro'
+import Reveal from './Reveal.astro'
+import TechnicalLabel from './TechnicalLabel.astro'
+
+const stages = [
+  {
+    n: '01',
+    name: 'Understand',
+    text: 'We learn how your business actually works: the people, the tools, the friction and the goals.',
+    input: 'Business context',
+    output: 'Shared understanding',
+  },
+  {
+    n: '02',
+    name: 'Define',
+    text: 'We turn what we learned into a clear problem statement, priorities and a scope worth building.',
+    input: 'Findings',
+    output: 'Scope and priorities',
+  },
+  {
+    n: '03',
+    name: 'Engineer',
+    text: 'We design and build the solution, whether that is software, a brand system or an automated workflow.',
+    input: 'Agreed scope',
+    output: 'Working solution',
+  },
+  {
+    n: '04',
+    name: 'Improve',
+    text: 'We watch how it performs in real use and keep refining it as the business changes.',
+    input: 'Real-world use',
+    output: 'Continuous refinement',
+  },
+]
+---
+
+<section id="process" class="relative overflow-hidden bg-ivory text-ink" data-process>
+  <SystemGrid tone="light" label="SYSTEM_004" coord="PROCESS / 04" />
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <Reveal>
+      <TechnicalLabel class="text-ink/70">How we work</TechnicalLabel>
+    </Reveal>
+    <Reveal delay={100}>
+      <h2 class="type-h1 mt-6 max-w-3xl">
+        We don't begin with assumptions. We begin with understanding.
+      </h2>
+    </Reveal>
+
+    <div class="relative mt-16 md:mt-24" data-process-track>
+      <div class="rail" aria-hidden="true"><div class="rail-fill"></div></div>
+
+      <ol class="grid gap-14 lg:grid-cols-4 lg:gap-8">
+        {
+          stages.map((s) => (
+            <li class="stage relative pl-10 lg:pl-0 lg:pt-12" data-process-stage>
+              <span class="marker" aria-hidden="true" />
+              <p class="type-label text-ink/70">{s.n}</p>
+              <h3 class="stage-name type-h3 mt-2">{s.name}</h3>
+              <p class="type-body mt-3 max-w-xs text-ink/75">{s.text}</p>
+              <p class="type-coord mt-5 text-ink/55" aria-hidden="true">
+                <span class="block">IN / {s.input}</span>
+                <span class="block">OUT / {s.output}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rail {
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: color-mix(in srgb, var(--color-ink, #0b0b0c) 20%, transparent);
+  }
+
+  .rail-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink, #0b0b0c);
+    transform-origin: top;
+  }
+
+  .marker {
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    z-index: 1;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--color-ink, #0b0b0c);
+    background: var(--color-ink, #0b0b0c);
+    transition:
+      background-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    .rail {
+      left: 0;
+      right: 0;
+      top: 7px;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+
+    .rail-fill {
+      transform-origin: left;
+    }
+
+    .marker {
+      top: 0;
+    }
+  }
+
+  /* Staged states. They apply only once the script has started and motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-process][data-progress]) .rail-fill {
+      transform: scaleY(var(--p, 0));
+    }
+
+    :global([data-process][data-progress]) .marker {
+      background: var(--color-ivory, #f5efe0);
+    }
+
+    :global([data-process][data-progress]) .stage-name {
+      color: color-mix(in srgb, var(--color-ink, #0b0b0c) 55%, transparent);
+      transition: color 400ms ease;
+    }
+
+    :global([data-process][data-progress]) .stage.is-passed .marker {
+      background: var(--color-ink, #0b0b0c);
+    }
+
+    :global([data-process][data-progress]) .stage.is-passed .stage-name {
+      color: var(--color-ink, #0b0b0c);
+    }
+
+    :global([data-process][data-progress]) .stage.is-active .marker {
+      background: var(--color-gold, #c9a227);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold, #c9a227) 30%, transparent);
+    }
+
+    @media (min-width: 1024px) {
+      :global([data-process][data-progress]) .rail-fill {
+        transform: scaleX(var(--p, 0));
+      }
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/process.ts'
+</script>
