@@ -1,0 +1,131 @@
+---
+import SystemGrid from './SystemGrid.astro'
+import Reveal from './Reveal.astro'
+import TechnicalLabel from './TechnicalLabel.astro'
+import ConnectedSystemsDiagram from './ConnectedSystemsDiagram.astro'
+
+const stages = [
+  {
+    n: '01',
+    title: 'Complexity',
+    text: 'Tools, tasks and people work in parallel but not together. Information repeats, overlaps and goes missing.',
+  },
+  {
+    n: '02',
+    title: 'Understanding',
+    text: 'We map how the work actually moves, and separate what matters from what only looks important.',
+  },
+  {
+    n: '03',
+    title: 'Structure',
+    text: 'Relationships are made explicit. Unnecessary pathways are removed and the real ones are connected.',
+  },
+  {
+    n: '04',
+    title: 'Better outcomes',
+    text: 'What remains is a coherent system that can be built, measured and improved.',
+  },
+]
+---
+
+<section id="philosophy" class="relative bg-ivory text-ink" data-systems>
+  <SystemGrid tone="light" label="SYSTEM_002" coord="PROCESS_MAP" />
+
+  <div class="relative mx-auto max-w-6xl px-6 pb-12 pt-28 md:pt-36">
+    <Reveal>
+      <TechnicalLabel class="text-ink/70">Philosophy · From complexity to clarity</TechnicalLabel>
+    </Reveal>
+    <Reveal delay={100}>
+      <h2 class="type-h1 mt-6 max-w-3xl">The problem isn't always what it appears to be.</h2>
+    </Reveal>
+    <Reveal delay={200}>
+      <div class="type-lead mt-10 grid gap-6 text-ink/75 lg:grid-cols-2 lg:gap-16">
+        <p>Businesses often assume they need another tool, another website or another application.</p>
+        <p>
+          Sometimes the real issue is a disconnected process, poor communication, inefficient
+          operations or technology that does not work together. Algorythm Labs approaches problems
+          by understanding the underlying system before deciding what to build.
+        </p>
+      </div>
+    </Reveal>
+  </div>
+
+  <div class="systems-track relative" data-systems-track>
+    <div class="systems-panel">
+      <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-12 lg:grid-cols-12 lg:gap-16">
+        <figure class="lg:col-span-7">
+          <ConnectedSystemsDiagram />
+          <figcaption
+            aria-hidden="true"
+            class="type-coord mt-6 flex flex-wrap justify-between gap-x-6 gap-y-1 text-ink/55"
+          >
+            <span>FIG. 02</span>
+            <span>Complexity → Understanding → Structure → Better outcomes</span>
+          </figcaption>
+        </figure>
+
+        <ol class="lg:col-span-5">
+          {
+            stages.map((s, i) => (
+              <li class="stage-item py-4 lg:py-5" data-stage-item={i + 1}>
+                <p class="type-label flex items-center text-ink/70">
+                  <span class="stage-mark" aria-hidden="true" />
+                  {s.n} / 04
+                </p>
+                <h3 class="type-h3 mt-2">{s.title}</h3>
+                <p class="stage-desc type-body mt-2 max-w-md text-ink/70">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage-mark {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.6rem;
+    border: 1px solid currentColor;
+    transition: background-color 300ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Pinned scroll stage: only once the script has started */
+    :global([data-systems][data-stage]) .systems-track {
+      height: 260svh;
+    }
+    :global([data-systems][data-stage]) .systems-panel {
+      position: sticky;
+      top: 0;
+      display: flex;
+      min-height: 100svh;
+      align-items: center;
+    }
+
+    :global([data-systems][data-stage]) .stage-item {
+      opacity: 0.35;
+      transition: opacity 400ms ease;
+    }
+    :global([data-systems][data-stage]) .stage-item.is-active {
+      opacity: 1;
+    }
+    :global([data-systems][data-stage]) .stage-item.is-active .stage-mark {
+      background-color: var(--color-gold, #c9a227);
+    }
+
+    /* On small screens show only the current stage to keep the pinned panel short */
+    @media (max-width: 1023px) {
+      :global([data-systems][data-stage]) .stage-item:not(.is-active) {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/systems-diagram.ts'
+</script>

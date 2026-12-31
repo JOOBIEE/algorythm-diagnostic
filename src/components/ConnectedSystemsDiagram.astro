@@ -1,0 +1,205 @@
+---
+type Kind = 'input' | 'process' | 'hub' | 'output'
+
+interface DiagramNode {
+  id: string
+  // sx, sy: scattered position. tx, ty: structured position.
+  sx: number
+  sy: number
+  tx: number
+  ty: number
+  kind: Kind
+}
+
+const nodes: DiagramNode[] = [
+  { id: 'I1', sx: 470, sy: 80, tx: 110, ty: 110, kind: 'input' },
+  { id: 'I2', sx: 180, sy: 360, tx: 110, ty: 240, kind: 'input' },
+  { id: 'I3', sx: 620, sy: 310, tx: 110, ty: 370, kind: 'input' },
+  { id: 'P1', sx: 110, sy: 170, tx: 320, ty: 160, kind: 'process' },
+  { id: 'P2', sx: 400, sy: 250, tx: 320, ty: 320, kind: 'process' },
+  { id: 'H', sx: 300, sy: 120, tx: 530, ty: 240, kind: 'hub' },
+  { id: 'O1', sx: 690, sy: 120, tx: 710, ty: 150, kind: 'output' },
+  { id: 'O2', sx: 250, sy: 420, tx: 710, ty: 330, kind: 'output' },
+]
+
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n]))
+
+// Relationships that survive into the final system
+const needed: [string, string][] = [
+  ['I1', 'P1'],
+  ['I2', 'P1'],
+  ['I2', 'P2'],
+  ['I3', 'P2'],
+  ['P1', 'H'],
+  ['P2', 'H'],
+  ['H', 'O1'],
+  ['H', 'O2'],
+]
+
+// Pathways that look important but are not: they fade away
+const extra: [string, string][] = [
+  ['I1', 'P2'],
+  ['I3', 'P1'],
+  ['P1', 'P2'],
+  ['I2', 'H'],
+  ['P1', 'O1'],
+  ['P2', 'O2'],
+]
+
+const line = ([a, b]: [string, string]) => ({
+  key: `${a}-${b}`,
+  x1: byId[a].tx,
+  y1: byId[a].ty,
+  x2: byId[b].tx,
+  y2: byId[b].ty,
+})
+
+const extraLines = extra.map(line)
+const neededLines = needed.map(line)
+const radius = (kind: Kind) => (kind === 'hub' ? 17 : kind === 'process' ? 13 : 11)
+---
+
+<svg
+  viewBox="0 0 800 480"
+  class="block w-full text-ink"
+  data-systems-svg
+  role="img"
+  aria-label="Diagram: scattered, disconnected elements are understood, connected and organised into a structured system."
+>
+  <g>
+    {
+      extraLines.map((l) => (
+        <line class="edge edge-extra" data-edge={l.key} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+      ))
+    }
+  </g>
+  <g>
+    {
+      neededLines.map((l) => (
+        <line class="edge edge-ghost" data-edge={l.key} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+      ))
+    }
+  </g>
+  <g>
+    {
+      neededLines.map((l, i) => (
+        <line
+          class="edge edge-solid"
+          pathLength="1"
+          data-edge={l.key}
+          x1={l.x1}
+          y1={l.y1}
+          x2={l.x2}
+          y2={l.y2}
+          style={`--edge-delay: ${i * 90}ms`}
+        />
+      ))
+    }
+  </g>
+  <g>
+    {
+      nodes.map((n, i) => (
+        <g
+          data-node={n.id}
+          data-sx={n.sx}
+          data-sy={n.sy}
+          data-tx={n.tx}
+          data-ty={n.ty}
+          transform={`translate(${n.tx} ${n.ty})`}
+        >
+          {n.kind === 'hub' && <circle class="hub-mark" r="30" />}
+          <circle class:list={['node', n.kind === 'output' && 'node-out']} r={radius(n.kind)} />
+          <text class="type-coord max-md:hidden" x="20" y="-16" fill="currentColor" fill-opacity="0.55">
+            {`N0${i + 1}`}
+          </text>
+        </g>
+      ))
+    }
+  </g>
+</svg>
+
+<style>
+  .edge {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Final state: solid connections only. Reduced-motion and no-JavaScript visitors see this. */
+  .edge-ghost,
+  .edge-extra {
+    opacity: 0;
+    stroke-dasharray: 4 9;
+    stroke-width: 1.5;
+  }
+
+  .node {
+    fill: var(--color-ivory, #f5efe0);
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .node-out {
+    fill: currentColor;
+  }
+
+  .hub-mark {
+    fill: none;
+    stroke: var(--color-gold, #c9a227);
+    stroke-width: 2;
+  }
+
+  /* Staged states. They apply only once the script has set data-stage on the section. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-systems][data-stage]) .edge-solid {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 900ms var(--ease-out) var(--edge-delay, 0ms);
+    }
+    :global([data-systems][data-stage='3']) .edge-solid,
+    :global([data-systems][data-stage='4']) .edge-solid {
+      stroke-dashoffset: 0;
+    }
+
+    :global([data-systems][data-stage]) .edge-ghost,
+    :global([data-systems][data-stage]) .edge-extra {
+      transition: opacity 600ms ease;
+    }
+    :global([data-systems][data-stage='1']) .edge-ghost {
+      opacity: 0.45;
+    }
+    :global([data-systems][data-stage='2']) .edge-ghost {
+      opacity: 0.85;
+    }
+    :global([data-systems][data-stage='3']) .edge-ghost {
+      opacity: 0.4;
+    }
+
+    :global([data-systems][data-stage='1']) .edge-extra {
+      opacity: 0.45;
+    }
+    :global([data-systems][data-stage='2']) .edge-extra {
+      opacity: 0.22;
+    }
+    :global([data-systems][data-stage='3']) .edge-extra {
+      opacity: 0.08;
+    }
+
+    :global([data-systems][data-stage]) .node-out {
+      fill: var(--color-ivory, #f5efe0);
+      transition: fill 600ms ease 300ms;
+    }
+    :global([data-systems][data-stage='4']) .node-out {
+      fill: currentColor;
+    }
+
+    :global([data-systems][data-stage]) .hub-mark {
+      opacity: 0;
+      transition: opacity 600ms ease 400ms;
+    }
+    :global([data-systems][data-stage='4']) .hub-mark {
+      opacity: 1;
+    }
+  }
+</style>
