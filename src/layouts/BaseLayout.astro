@@ -33,8 +33,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <script is:inline>
+      document.documentElement.classList.add('js')
+      setTimeout(function () {
+        if (!document.documentElement.hasAttribute('data-motion')) {
+          document.documentElement.classList.add('motion-failed')
+        }
+      }, 4000)
+    </script>
   </head>
   <body class="bg-ink text-ivory antialiased">
     <slot />
+    <script>
+      import '../scripts/motion.ts'
+    </script>
   </body>
 </html>

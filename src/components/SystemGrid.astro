@@ -1,0 +1,42 @@
+---
+interface Props {
+  tone?: 'dark' | 'light'
+  grid?: boolean
+  label?: string
+  coord?: string
+  class?: string
+}
+
+const { tone = 'dark', grid = true, label, coord, class: className } = Astro.props
+const colour = tone === 'dark' ? 'text-ivory' : 'text-ink'
+---
+
+<div
+  class:list={['pointer-events-none absolute inset-0 overflow-hidden', colour, className]}
+  aria-hidden="true"
+>
+  {grid && <div class="system-grid absolute inset-0" />}
+  {
+    (label || coord) && (
+      <div class="relative mx-auto h-full max-w-6xl">
+        {label && (
+          <p class="type-coord absolute left-6 top-6 flex items-center gap-2 opacity-50">
+            <span class="inline-block size-1.5 bg-gold" />
+            {label}
+          </p>
+        )}
+        {coord && <p class="type-coord absolute right-6 top-6 opacity-50">{coord}</p>}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .system-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, currentColor 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, currentColor 7%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  }
+</style>

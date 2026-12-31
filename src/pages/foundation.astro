@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SystemGrid from '../components/SystemGrid.astro'
+import Reveal from '../components/Reveal.astro'
+import DrawLine from '../components/DrawLine.astro'
+import TechnicalLabel from '../components/TechnicalLabel.astro'
+---
+
+<BaseLayout title="Foundation test" noindex>
+  <main>
+    <section class="relative overflow-hidden bg-ink text-ivory">
+      <SystemGrid label="SYSTEM_002" coord="FIG. 01" />
+      <div class="relative mx-auto max-w-6xl px-6 py-32">
+        <Reveal>
+          <TechnicalLabel class="text-gold">Foundation test, dark</TechnicalLabel>
+        </Reveal>
+        <Reveal delay={100}>
+          <h1 class="type-h1 mt-6">Grid, reveal and draw.</h1>
+        </Reveal>
+        <div class="mt-10 text-ivory/30">
+          <DrawLine />
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden bg-ivory text-ink">
+      <SystemGrid tone="light" label="SYSTEM_003" coord="FIG. 02" />
+      <div class="relative mx-auto max-w-6xl px-6 py-32">
+        <Reveal>
+          <p class="type-label text-ink/70">Foundation test, light</p>
+        </Reveal>
+        <Reveal delay={100}>
+          <h2 class="type-h2 mt-6 max-w-xl">Lines draw themselves as they enter the viewport.</h2>
+        </Reveal>
+        <Reveal delay={200}>
+          <p class="type-body mt-6 max-w-xl text-ink/70">
+            Scroll down and back up. Each element plays once. With reduced motion on, or with
+            JavaScript off, everything is simply visible.
+          </p>
+        </Reveal>
+
+        <svg
+          viewBox="0 0 400 80"
+          class="mt-12 w-full max-w-md text-ink"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path data-draw pathLength="1" d="M10 60 L110 20 L220 50 L330 15 L390 40"></path>
+          <circle cx="110" cy="20" r="4" class="fill-gold" stroke="none"></circle>
+          <circle cx="330" cy="15" r="4" class="fill-gold" stroke="none"></circle>
+        </svg>
+
+        <div class="mt-12 h-40 text-ink/30">
+          <DrawLine direction="vertical" />
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

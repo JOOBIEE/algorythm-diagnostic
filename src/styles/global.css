@@ -110,3 +110,45 @@
   font-weight: 400;
   letter-spacing: 0.04em;
 }
+
+
+/* Motion system.
+   Content is visible by default. It is hidden before animating only when JavaScript is
+   running, motion is allowed, and the failsafe has not tripped. */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.motion-failed) [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-standard) var(--ease-out) var(--reveal-delay, 0ms),
+      transform var(--dur-standard) var(--ease-out) var(--reveal-delay, 0ms);
+  }
+  .js:not(.motion-failed) [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* SVG paths: add pathLength="1" and data-draw to the path */
+  .js:not(.motion-failed) [data-draw] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--dur-sequence) var(--ease-out) var(--draw-delay, 0ms);
+  }
+  .js:not(.motion-failed) [data-draw].is-visible {
+    stroke-dashoffset: 0;
+  }
+
+  /* Straight rules drawn by scaling */
+  .js:not(.motion-failed) [data-line] {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-sequence) var(--ease-out) var(--draw-delay, 0ms);
+  }
+  .js:not(.motion-failed) [data-line='vertical'] {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .js:not(.motion-failed) [data-line].is-visible {
+    transform: none;
+  }
+}
