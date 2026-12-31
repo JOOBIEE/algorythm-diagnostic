@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { SYMBOL_CONTOURS, SYMBOL_PATH, SYMBOL_VIEWBOX } from '../data/brand-symbol'
+
+const nodes = SYMBOL_CONTOURS.filter((c) => c.role === 'node')
+---
+
+<BaseLayout title="Symbol test" noindex>
+  <main class="bg-ink text-ivory">
+    <div class="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-3">
+      <figure>
+        <img src="/logo-mark-for-dark.png" alt="Original PNG logo" class="w-full" />
+        <figcaption class="type-label mt-4 text-ivory/70">Original PNG</figcaption>
+      </figure>
+
+      <figure>
+        <svg
+          viewBox={SYMBOL_VIEWBOX}
+          class="w-full"
+          fill="currentColor"
+          role="img"
+          aria-label="Traced vector symbol, filled"
+        >
+          <path fill-rule="evenodd" d={SYMBOL_PATH}></path>
+        </svg>
+        <figcaption class="type-label mt-4 text-ivory/70">Traced vector, filled</figcaption>
+      </figure>
+
+      <figure>
+        <svg
+          viewBox={SYMBOL_VIEWBOX}
+          class="w-full"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+          role="img"
+          aria-label="Traced vector symbol, blueprint outline"
+        >
+          {SYMBOL_CONTOURS.map((c) => <path d={c.d}></path>)}
+          {nodes.map((n) => <circle cx={n.cx} cy={n.cy} r="6" stroke="none" class="fill-gold"></circle>)}
+        </svg>
+        <figcaption class="type-label mt-4 text-ivory/70">Blueprint: edges and node markers</figcaption>
+      </figure>
+    </div>
+  </main>
+</BaseLayout>
