@@ -1,0 +1,87 @@
+---
+import SystemGrid from './SystemGrid.astro'
+import Reveal from './Reveal.astro'
+import TechnicalLabel from './TechnicalLabel.astro'
+import InsightMeta from './InsightMeta.astro'
+import { getInsights, readingMinutes } from '../lib/insights'
+
+const all = await getInsights()
+const [featured, ...rest] = all.slice(0, 3)
+---
+
+<section id="insights" class="relative overflow-hidden bg-ink text-ivory">
+  <SystemGrid label="SYSTEM_008" coord="INSIGHTS" />
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <Reveal>
+          <TechnicalLabel class="text-gold">Insights</TechnicalLabel>
+        </Reveal>
+        <Reveal delay={100}>
+          <h2 class="type-h1 mt-6 max-w-2xl">Ideas, observations and perspectives.</h2>
+        </Reveal>
+      </div>
+      {
+        all.length > 0 && (
+          <a
+            href="/insights"
+            class="type-label border-b border-gold pb-1 text-ivory transition-colors hover:text-gold"
+          >
+            All insights
+          </a>
+        )
+      }
+    </div>
+
+    {
+      featured ? (
+        <div class="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <Reveal class="lg:col-span-7">
+            <a href={`/insights/${featured.id}`} class="group block">
+              <InsightMeta
+                class="text-ivory/60"
+                category={featured.data.category}
+                date={featured.data.pubDate}
+                minutes={readingMinutes(featured)}
+                draft={featured.data.draft}
+              />
+              <h3 class="type-h1 mt-6 transition-colors group-hover:text-gold">
+                {featured.data.title}
+              </h3>
+              <p class="type-lead mt-6 max-w-xl text-ivory/75">{featured.data.description}</p>
+              <span class="type-label mt-8 inline-block text-ivory/80">Read →</span>
+            </a>
+          </Reveal>
+
+          <div class="lg:col-span-5">
+            {rest.map((entry) => (
+              <Reveal>
+                <a href={`/insights/${entry.id}`} class="group block border-t border-ivory/15 py-8">
+                  <InsightMeta
+                    class="text-ivory/60"
+                    category={entry.data.category}
+                    date={entry.data.pubDate}
+                    minutes={readingMinutes(entry)}
+                    draft={entry.data.draft}
+                  />
+                  <h3 class="type-h3 mt-4 transition-colors group-hover:text-gold">
+                    {entry.data.title}
+                  </h3>
+                  <p class="type-small mt-3 text-ivory/65">{entry.data.description}</p>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div class="mt-16 border border-ivory/15 px-6 py-10 md:px-10">
+          <p class="type-label text-ivory/60">Status: in preparation</p>
+          <p class="type-lead mt-4 max-w-xl text-ivory/75">
+            The first Insights are being written. They will appear here.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import SystemGrid from '../../components/SystemGrid.astro'
+import TechnicalLabel from '../../components/TechnicalLabel.astro'
+import InsightMeta from '../../components/InsightMeta.astro'
+import { getInsights, readingMinutes } from '../../lib/insights'
+
+const entries = await getInsights()
+---
+
+<BaseLayout
+  title="Insights | Algorythm Labs"
+  description="Ideas, observations and perspectives on business systems, software, strategy, design and automation."
+>
+  <SiteHeader />
+  <main class="relative overflow-hidden bg-ink text-ivory">
+    <SystemGrid label="INSIGHTS" coord="ARCHIVE" />
+    <div class="relative mx-auto max-w-6xl px-6 pb-28 pt-24 md:pb-36 md:pt-32">
+      <TechnicalLabel class="text-gold">Insights</TechnicalLabel>
+      <h1 class="type-display mt-8 max-w-4xl">Ideas, observations and perspectives.</h1>
+
+      {
+        entries.length > 0 ? (
+          <ol class="mt-20 border-b border-ivory/15">
+            {entries.map((entry) => (
+              <li class="border-t border-ivory/15">
+                <a href={`/insights/${entry.id}`} class="group grid gap-4 py-10 lg:grid-cols-12 lg:gap-12">
+                  <InsightMeta
+                    class="text-ivory/60 lg:col-span-4 lg:content-start"
+                    category={entry.data.category}
+                    date={entry.data.pubDate}
+                    minutes={readingMinutes(entry)}
+                    draft={entry.data.draft}
+                  />
+                  <div class="lg:col-span-8">
+                    <h2 class="type-h2 transition-colors group-hover:text-gold">{entry.data.title}</h2>
+                    <p class="type-body mt-4 max-w-xl text-ivory/70">{entry.data.description}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="type-lead mt-16 max-w-xl text-ivory/75">
+            The first Insights are being written. Please check back soon.
+          </p>
+        )
+      }
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content'
+import type { InferGetStaticPropsType } from 'astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import SystemGrid from '../../components/SystemGrid.astro'
+import InsightMeta from '../../components/InsightMeta.astro'
+import Button from '../../components/Button.astro'
+import { getInsights, readingMinutes } from '../../lib/insights'
+
+export async function getStaticPaths() {
+  const entries = await getInsights()
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }))
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+---
+
+<BaseLayout title={`${entry.data.title} | Algorythm Labs`} description={entry.data.description}>
+  <SiteHeader />
+  <main>
+    <header class="relative overflow-hidden bg-ink text-ivory">
+      <SystemGrid label="INSIGHTS" coord={entry.data.category.toUpperCase()} />
+      <div class="relative mx-auto max-w-6xl px-6 pb-20 pt-24 md:pb-28 md:pt-32">
+        <a href="/insights" class="type-label text-ivory/70 transition-colors hover:text-ivory">
+          ← All insights
+        </a>
+        <InsightMeta
+          class="mt-10 text-ivory/60"
+          category={entry.data.category}
+          date={entry.data.pubDate}
+          minutes={readingMinutes(entry)}
+          draft={entry.data.draft}
+        />
+        <h1 class="type-h1 mt-6 max-w-3xl">{entry.data.title}</h1>
+        <p class="type-lead mt-8 max-w-2xl text-ivory/75">{entry.data.description}</p>
+      </div>
+    </header>
+
+    <article class="bg-ivory text-ink">
+      <div class="mx-auto max-w-2xl px-6 py-20 md:py-28">
+        <div class="article-body">
+          <Content />
+        </div>
+      </div>
+    </article>
+
+    <section class="bg-ink text-ivory">
+      <div class="mx-auto max-w-6xl px-6 py-24">
+        <p class="type-h2 max-w-xl">Have a problem worth solving?</p>
+        <div class="mt-8">
+          <Button href="/#contact">Start a Project</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

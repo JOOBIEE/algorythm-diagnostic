@@ -178,3 +178,83 @@
     transform: none;
   }
 }
+
+
+/* Article body: rendered Markdown */
+.article-body {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.article-body > * + * {
+  margin-top: 1.5rem;
+}
+
+.article-body h2 {
+  margin-top: 3rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.article-body h3 {
+  margin-top: 2.25rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.article-body a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.4rem;
+}
+
+.article-body ul {
+  list-style: square;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li + li {
+  margin-top: 0.5rem;
+}
+
+.article-body blockquote {
+  border-left: 2px solid currentColor;
+  padding-left: 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.article-body hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.article-body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.article-body pre {
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  padding: 1rem;
+}
+
+.article-body img {
+  max-width: 100%;
+  height: auto;
+}

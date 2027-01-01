@@ -1,0 +1,22 @@
+---
+import { formatDate } from '../lib/insights'
+
+interface Props {
+  category: string
+  date: Date
+  minutes: number
+  draft?: boolean
+  class?: string
+}
+
+const { category, date, minutes, draft = false, class: className } = Astro.props
+---
+
+<p class:list={['type-coord flex flex-wrap items-center gap-x-3 gap-y-1', className]}>
+  <span class="text-gold">{category}</span>
+  <span aria-hidden="true">/</span>
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  <span aria-hidden="true">/</span>
+  <span>{minutes} min read</span>
+  {draft && <span class="border border-ivory/40 px-1.5 py-0.5">Draft</span>}
+</p>
