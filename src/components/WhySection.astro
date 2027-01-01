@@ -1,0 +1,83 @@
+---
+import SystemGrid from './SystemGrid.astro'
+import Reveal from './Reveal.astro'
+import DrawLine from './DrawLine.astro'
+import TechnicalLabel from './TechnicalLabel.astro'
+
+const principles = [
+  {
+    n: '01',
+    title: 'Understand before building.',
+    text: 'We start with the problem and the people affected by it, so that what we build answers a real need.',
+  },
+  {
+    n: '02',
+    title: 'Think beyond the deliverable.',
+    text: 'A website, a brand or a workflow is only part of the picture. We consider how it fits into the way the business runs.',
+  },
+  {
+    n: '03',
+    title: 'Build for practical use.',
+    text: 'Solutions are designed for the people who use them every day: clear, reliable and easy to maintain.',
+  },
+  {
+    n: '04',
+    title: 'Keep improving.',
+    text: 'Businesses change. We look at how things perform in use and keep refining them.',
+  },
+]
+---
+
+<section id="why" class="relative overflow-hidden bg-ink text-ivory">
+  <SystemGrid label="SYSTEM_005" coord="PRINCIPLES / 04" />
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <Reveal>
+      <TechnicalLabel class="text-gold">Why Algorythm Labs</TechnicalLabel>
+    </Reveal>
+    <Reveal delay={100}>
+      <h2 class="type-h1 mt-6 max-w-3xl">Good solutions require more than technical ability.</h2>
+    </Reveal>
+
+    <ol class="mt-16 md:mt-24">
+      {
+        principles.map((p) => (
+          <li>
+            <div class="text-ivory/20">
+              <DrawLine />
+            </div>
+            <Reveal class="grid items-start gap-6 py-10 md:py-14 lg:grid-cols-12 lg:gap-12">
+              <span class="numeral lg:col-span-4" aria-hidden="true">
+                {p.n}
+              </span>
+              <div class="lg:col-span-8 lg:pt-4">
+                <p class="type-coord flex items-center gap-2 text-ivory/55" aria-hidden="true">
+                  <span class="size-1.5 bg-gold" />
+                  Principle / {p.n}
+                </p>
+                <h3 class="type-h2 mt-4">{p.title}</h3>
+                <p class="type-lead mt-5 max-w-xl text-ivory/75">{p.text}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="text-ivory/20">
+      <DrawLine />
+    </div>
+  </div>
+</section>
+
+<style>
+  .numeral {
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(4.5rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-ivory, #f5efe0) 40%, transparent);
+  }
+</style>
