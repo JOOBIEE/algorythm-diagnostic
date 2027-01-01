@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "clientName": {
+      "type": "string"
+    },
+    "status": {
+      "default": "draft",
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ]
+    },
+    "listed": {
+      "default": true,
+      "type": "boolean"
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean"
+    },
+    "confidential": {
+      "default": false,
+      "type": "boolean"
+    },
+    "order": {
+      "default": 100,
+      "type": "number"
+    },
+    "categories": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Software & Development",
+          "Branding & Design",
+          "Digital Experiences",
+          "Business Systems",
+          "Collaborations"
+        ]
+      }
+    },
+    "industry": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100
+    },
+    "relationship": {
+      "type": "string",
+      "enum": [
+        "Direct Engagement",
+        "Collaborative Project",
+        "Engineering Contribution",
+        "Independent Project",
+        "Event / Initiative"
+      ]
+    },
+    "founderContribution": {
+      "type": "string"
+    },
+    "collaborators": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shortDescription": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "overview": {
+      "type": "string"
+    },
+    "challenge": {
+      "type": "string"
+    },
+    "approach": {
+      "type": "string"
+    },
+    "deliverables": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "initiatives": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stack": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "logo": {
+      "type": "string"
+    },
+    "logoMono": {
+      "type": "string"
+    },
+    "thumbnail": {
+      "type": "string"
+    },
+    "featuredImage": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "alt"
+      ]
+    },
+    "gallery": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "src",
+          "alt"
+        ]
+      }
+    },
+    "related": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

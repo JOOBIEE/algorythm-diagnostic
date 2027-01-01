@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets'
+import { displayName, type Work } from '../lib/work'
+
+interface Props {
+  project: Work
+  tone?: 'dark' | 'light'
+  class?: string
+}
+
+const { project, tone = 'dark', class: className } = Astro.props
+const { logo, logoMono, confidential } = project.data
+const name = displayName(project)
+
+// On dark surfaces prefer the single-colour logo. Without one, the original logo
+// sits on a small ivory plate so it stays legible.
+const src = confidential ? undefined : tone === 'dark' ? (logoMono ?? logo) : logo
+const needsPlate = tone === 'dark' && !logoMono && Boolean(logo)
+const showPlaceholder = import.meta.env.DEV && !confidential
+---
+
+{
+  src ? (
+    <span class:list={[needsPlate && 'inline-block bg-ivory p-3', className]}>
+      <Image
+        src={src}
+        alt={`${name} logo`}
+        class="max-h-14 w-auto max-w-40 object-contain md:max-h-16"
+      />
+    </span>
+  ) : showPlaceholder ? (
+    <span
+      class:list={[
+        'type-coord inline-flex border border-dashed border-current px-3 py-2 opacity-70',
+        className,
+      ]}
+    >
+      Logo pending / {name}
+    </span>
+  ) : (
+    <span class:list={['type-h3', className]}>{name}</span>
+  )
+}

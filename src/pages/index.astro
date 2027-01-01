@@ -7,6 +7,7 @@ import SystemGrid from '../components/SystemGrid.astro'
 import Reveal from '../components/Reveal.astro'
 import AnimatedBrandSymbol from '../components/AnimatedBrandSymbol.astro'
 import PhilosophySection from '../components/PhilosophySection.astro'
+import SelectedWorkSection from '../components/SelectedWorkSection.astro'
 import ServicesSection from '../components/ServicesSection.astro'
 import ProcessSection from '../components/ProcessSection.astro'
 import WhySection from '../components/WhySection.astro'
@@ -40,7 +41,7 @@ import InsightsSection from '../components/InsightsSection.astro'
             <Reveal delay={1500}>
               <div class="mt-10 flex flex-wrap gap-4">
                 <Button href="#contact">Start a Project</Button>
-                <Button href="#work" variant="secondary">Explore Our Work</Button>
+                <Button href="/work" variant="secondary">Explore Our Work</Button>
               </div>
             </Reveal>
           </div>
@@ -65,7 +66,8 @@ import InsightsSection from '../components/InsightsSection.astro'
       </div>
     </section>
 
-    <PhilosophySection />
+    <SelectedWorkSection />
+<PhilosophySection />
     <ServicesSection />
     <ProcessSection />
     <WhySection />

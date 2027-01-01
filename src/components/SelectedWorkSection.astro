@@ -1,0 +1,90 @@
+---
+import SystemGrid from './SystemGrid.astro'
+import Reveal from './Reveal.astro'
+import TechnicalLabel from './TechnicalLabel.astro'
+import ProjectLogo from './ProjectLogo.astro'
+import { getProjects, displayName, projectHref } from '../lib/work'
+
+const projects = (await getProjects()).slice(0, 8)
+const count = String(projects.length).padStart(2, '0')
+---
+
+<section id="work" class="relative overflow-hidden bg-ink text-ivory">
+  <SystemGrid label="WORK_INDEX" coord={`PROJECTS / ${count}`} />
+
+  <div class="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <Reveal>
+          <TechnicalLabel class="text-gold">Selected work / Projects &amp; collaborations</TechnicalLabel>
+        </Reveal>
+        <Reveal delay={100}>
+          <h2 class="type-h1 mt-6">Work speaks. We let it.</h2>
+        </Reveal>
+      </div>
+      <div class="lg:col-span-5">
+        <Reveal delay={200}>
+          <p class="type-body max-w-md text-ivory/75">
+            A selection of projects, collaborations and engineering contributions across different
+            organisations and industries.
+          </p>
+          <a
+            href="/work"
+            class="type-label mt-6 inline-block border-b border-gold pb-1 text-ivory transition-colors hover:text-gold"
+          >
+            Explore our work ↗
+          </a>
+        </Reveal>
+      </div>
+    </div>
+
+    {
+      projects.length > 0 ? (
+        <Reveal delay={150}>
+          <ul class="mt-16 grid grid-cols-2 border-l border-t border-ivory/15 md:mt-20 md:grid-cols-4">
+            {projects.map((project, i) => (
+              <li
+                class:list={[
+                  'border-b border-r border-ivory/15',
+                  project.data.featured && 'md:col-span-2',
+                ]}
+              >
+                <a
+                  href={projectHref(project)}
+                  aria-label={displayName(project)}
+                  class="group flex min-h-44 flex-col justify-between p-5 transition-colors hover:bg-ivory/[0.03] md:min-h-56 md:p-7"
+                >
+                  <span
+                    class="type-coord flex items-center justify-between text-ivory/45 transition-colors group-hover:text-gold"
+                    aria-hidden="true"
+                  >
+                    <span>P/{String(i + 1).padStart(2, '0')}</span>
+                    <span class="translate-x-1 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100">
+                      ↗
+                    </span>
+                  </span>
+
+                  <ProjectLogo project={project} tone="dark" class="my-6" />
+
+                  <span class="type-coord flex items-center justify-between gap-2 text-ivory/55" aria-hidden="true">
+                    <span>{project.data.categories[0] ?? project.data.industry ?? ''}</span>
+                    {project.data.status === 'draft' && (
+                      <span class="border border-ivory/40 px-1.5 py-0.5">Draft</span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ) : (
+        <div class="mt-16 border border-ivory/15 px-6 py-10 md:px-10">
+          <p class="type-label text-ivory/60">Status: in preparation</p>
+          <p class="type-lead mt-4 max-w-xl text-ivory/75">
+            Our project records are being documented. They will appear here.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -253,6 +253,15 @@ declare module 'astro:content' {
   filePath?: string;
   digest?: string | number;
 }>;
+"work": Record<string, {
+  id: string;
+  body?: string;
+  collection: "work";
+  data: InferEntrySchema<"work">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
 
 	};
 

@@ -1,6 +1,7 @@
 ---
 const links = [
   { href: '/#services', label: 'Services' },
+  { href: '/work', label: 'Work' },
   { href: '/#systems-check', label: 'Systems Check' },
   { href: '/#insights', label: 'Insights' },
   { href: '/#contact', label: 'Contact' },
@@ -14,7 +15,7 @@ const links = [
       <span class="type-wordmark text-xl">Algorythm Labs</span>
     </a>
 
-    <nav aria-label="Primary" class="hidden items-center gap-8 lg:flex">
+    <nav aria-label="Primary" class="hidden items-center gap-6 lg:flex">
       {
         links.map((link) => (
           <a
@@ -29,7 +30,7 @@ const links = [
 
     <a
       href="/#contact"
-      class="type-label hidden border border-gold px-4 py-3 text-gold transition-colors hover:bg-gold hover:text-ink sm:inline-block"
+      class="type-label hidden border border-gold px-4 py-3 text-gold transition-colors hover:bg-gold hover:text-ink sm:inline-block lg:hidden xl:inline-block"
     >
       Start a Project
     </a>
