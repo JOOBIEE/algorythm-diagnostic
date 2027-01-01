@@ -1,0 +1,152 @@
+---
+import SystemGrid from './SystemGrid.astro'
+import Reveal from './Reveal.astro'
+import TechnicalLabel from './TechnicalLabel.astro'
+import Button from './Button.astro'
+
+const areas = [
+  {
+    k: 'A',
+    name: 'Business Foundation',
+    text: 'Goals, business model, roles and how decisions get made.',
+  },
+  {
+    k: 'B',
+    name: 'Operations',
+    text: 'How work moves, how it is tracked and where it repeats.',
+  },
+  {
+    k: 'C',
+    name: 'Market & Customers',
+    text: 'How enquiries arrive, what happens next and whether customers return.',
+  },
+  {
+    k: 'D',
+    name: 'Technology & Digital Systems',
+    text: 'Your website, your tools and whether they work together.',
+  },
+  {
+    k: 'E',
+    name: 'Performance & Control',
+    text: 'The numbers you see, how money is tracked and how you decide.',
+  },
+]
+
+const report = [
+  'Business overview',
+  'What is working',
+  'Friction points',
+  'Possible root causes',
+  'Priorities',
+  'Recommendations',
+  '30 / 60 / 90 day plan',
+  'Where more information is needed',
+]
+---
+
+<section id="systems-check" class="relative overflow-hidden bg-ink text-ivory">
+  <SystemGrid label="SYSTEM_006" coord="BSC-01" />
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <Reveal>
+          <TechnicalLabel class="text-gold">Business Systems Check</TechnicalLabel>
+        </Reveal>
+        <Reveal delay={100}>
+          <h2 class="type-h1 mt-6">How well is your business actually working?</h2>
+        </Reveal>
+        <Reveal delay={200}>
+          <p class="type-lead mt-8 text-ivory/75">
+            Your business runs on systems, whether you have deliberately designed them or not.
+            Examine how your operations work, identify friction and discover where improvements
+            could make a difference.
+          </p>
+        </Reveal>
+        <Reveal delay={300}>
+          <p class="type-body mt-6 text-ivory/70">
+            A guided conversation, not a form. It adapts to your business and ends with a
+            structured report based only on what you tell it. It is free, and designed to take
+            about 8 to 12 minutes.
+          </p>
+
+          <div class="mt-10 flex w-fit items-center gap-3 border border-ivory/20 px-4 py-3">
+            <span class="size-2 bg-gold" aria-hidden="true"></span>
+            <p class="type-label text-ivory/80">Status: opening soon</p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href="mailto:algorythmlabshq@gmail.com?subject=Business%20Systems%20Check">
+              Ask to be notified
+            </Button>
+            <p class="type-small text-ivory/60">Opens your email app.</p>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="lg:col-span-7">
+        <Reveal delay={150}>
+          <figure class="relative border border-ivory/15">
+            <span aria-hidden="true" class="absolute -left-px -top-px size-4 border-l-2 border-t-2 border-gold"></span>
+            <span aria-hidden="true" class="absolute -right-px -top-px size-4 border-r-2 border-t-2 border-gold"></span>
+            <span aria-hidden="true" class="absolute -bottom-px -left-px size-4 border-b-2 border-l-2 border-gold"></span>
+            <span aria-hidden="true" class="absolute -bottom-px -right-px size-4 border-b-2 border-r-2 border-gold"></span>
+
+            <div
+              class="type-coord flex justify-between gap-4 border-b border-ivory/15 px-6 py-4 text-ivory/55 md:px-8"
+              aria-hidden="true"
+            >
+              <span>Instrument / BSC-01</span>
+              <span>Areas assessed / 05</span>
+            </div>
+
+            <ol>
+              {
+                areas.map((a) => (
+                  <li class="flex gap-5 border-b border-ivory/10 px-6 py-6 md:gap-6 md:px-8">
+                    <span
+                      class="type-label flex size-10 shrink-0 items-center justify-center border border-ivory/30 text-ivory/80"
+                      aria-hidden="true"
+                    >
+                      {a.k}
+                    </span>
+                    <div>
+                      <h3 class="type-h3">{a.name}</h3>
+                      <p class="type-small mt-1 max-w-md text-ivory/65">{a.text}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <p class="type-coord px-6 py-4 text-ivory/55 md:px-8" aria-hidden="true">
+              Output / Structured report
+            </p>
+          </figure>
+        </Reveal>
+      </div>
+    </div>
+
+    <div class="mt-24 border-t border-ivory/15 pt-10 md:mt-32">
+      <Reveal>
+        <TechnicalLabel class="text-ivory/60">What the report contains</TechnicalLabel>
+        <p class="type-body mt-4 max-w-2xl text-ivory/70">
+          A structured summary of what you told us. It separates what you stated from what we
+          infer, and it does not audit your systems or files.
+        </p>
+      </Reveal>
+      <ol class="mt-10 grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
+        {
+          report.map((item, i) => (
+            <li class="border-t border-ivory/15 py-5">
+              <span class="type-coord block text-ivory/50" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="type-body mt-2 block">{item}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

@@ -28,12 +28,12 @@ const principles = [
 ]
 ---
 
-<section id="why" class="relative overflow-hidden bg-ink text-ivory">
-  <SystemGrid label="SYSTEM_005" coord="PRINCIPLES / 04" />
+<section id="why" class="relative overflow-hidden bg-ivory text-ink">
+  <SystemGrid tone="light" label="SYSTEM_007" coord="PRINCIPLES / 04" />
 
   <div class="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
     <Reveal>
-      <TechnicalLabel class="text-gold">Why Algorythm Labs</TechnicalLabel>
+      <TechnicalLabel class="text-ink/70">Why Algorythm Labs</TechnicalLabel>
     </Reveal>
     <Reveal delay={100}>
       <h2 class="type-h1 mt-6 max-w-3xl">Good solutions require more than technical ability.</h2>
@@ -43,7 +43,7 @@ const principles = [
       {
         principles.map((p) => (
           <li>
-            <div class="text-ivory/20">
+            <div class="text-ink/20">
               <DrawLine />
             </div>
             <Reveal class="grid items-start gap-6 py-10 md:py-14 lg:grid-cols-12 lg:gap-12">
@@ -51,19 +51,19 @@ const principles = [
                 {p.n}
               </span>
               <div class="lg:col-span-8 lg:pt-4">
-                <p class="type-coord flex items-center gap-2 text-ivory/55" aria-hidden="true">
+                <p class="type-coord flex items-center gap-2 text-ink/60" aria-hidden="true">
                   <span class="size-1.5 bg-gold" />
                   Principle / {p.n}
                 </p>
                 <h3 class="type-h2 mt-4">{p.title}</h3>
-                <p class="type-lead mt-5 max-w-xl text-ivory/75">{p.text}</p>
+                <p class="type-lead mt-5 max-w-xl text-ink/75">{p.text}</p>
               </div>
             </Reveal>
           </li>
         ))
       }
     </ol>
-    <div class="text-ivory/20">
+    <div class="text-ink/20">
       <DrawLine />
     </div>
   </div>
@@ -78,6 +78,6 @@ const principles = [
     line-height: 0.9;
     letter-spacing: -0.04em;
     color: transparent;
-    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-ivory, #f5efe0) 40%, transparent);
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-ink, #0b0b0c) 45%, transparent);
   }
 </style>
